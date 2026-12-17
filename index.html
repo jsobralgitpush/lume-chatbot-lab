@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume · Chatbot lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fa;color:#192239;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{background:white;border-bottom:1px solid #e2e5ec}
+main,.bar{width:min(1060px,92%);margin:auto}
+.bar,.row,form,nav,.metrics,.step{display:flex;align-items:center;gap:12px}
+.bar,.row,.step{justify-content:space-between}
+.bar{min-height:76px}
+strong{font-size:21px;letter-spacing:-.7px}
+.logo{display:inline-grid;place-items:center;vertical-align:middle;background:#242d47;color:white;border-radius:11px;width:36px;height:36px;margin-right:9px}
+small,p,.metrics,.step{color:#596580}
+small{font-size:13px}
+.model:before{content:"";display:inline-block;width:8px;height:8px;background:#1ca579;border-radius:50%;margin-right:7px}
+nav{background:#f0f2f7;border-radius:10px;padding:4px;gap:2px}
+a,button,select{font:inherit;cursor:pointer;border-radius:8px;text-decoration:none;color:inherit}
+a,button{border:0;padding:8px 15px;font-size:14px;font-weight:550}
+a{color:#5b657c}
+a.active{background:white;box-shadow:0 1px 5px #16254a20;color:#16203b}
+main{padding:36px 0}
+h1{font-size:clamp(27px,4vw,36px);letter-spacing:-1.4px;margin:0}
+p{margin:5px 0 0}
+select,form,article,details.cases{background:white;border:1px solid #dfe3ed;box-shadow:0 3px 8px #253b6405}
+select{padding:10px;font-size:14px;min-width:205px;display:block;margin-top:5px}
+label,.tag{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:650;color:#606b83}
+form{padding:10px 10px 10px 18px;border-radius:15px;margin-top:26px}
+input{min-width:0;flex:1;border:0;font:inherit;font-size:16px;color:inherit;outline:none;background:none}
+form:focus-within{border-color:#6159cd}
+button{background:#252e48;color:white;padding:12px 21px}
+button:disabled{opacity:.6;cursor:wait}
+button:hover,a:hover{filter:brightness(.93)}
+#examples{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 24px}
+#examples button,.cases button{background:white;color:#46516c;border:1px solid #dce1ed;padding:7px 12px;border-radius:20px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:18px}
+article,details.cases{border-radius:16px;padding:23px}
+article{--accent:#415ace;--soft:#edf1ff}
+article.ai{--accent:#007865;--soft:#def6f0}
+h2{font-size:19px;letter-spacing:-.45px;margin:0;display:flex;align-items:center;gap:10px}
+.icon{background:var(--soft);color:var(--accent);border-radius:11px;display:grid;place-items:center;width:40px;height:40px}
+.flow{font-size:14px;margin:15px 0}
+.answer{padding:16px;border-radius:11px;background:var(--soft);min-height:112px;overflow-wrap:anywhere}
+.answer p{font-size:14px}
+.metrics{gap:30px;padding:17px 0}
+b{font-weight:620}
+.metrics b{display:block;color:#192239;font-size:19px}
+.metrics span{font-size:13px}
+summary{cursor:pointer;font-weight:550;font-size:14px}
+article details{border-top:1px solid #e5e8ee;padding-top:14px}
+article details details{margin-top:12px}
+.step{font-size:13px}
+pre{font:12px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6fa;padding:12px}
+.cases{margin:18px 0;padding:17px 22px!important}
+.cases button{display:block;text-align:left;margin-top:9px}
+#history .row{margin:20px 0 10px;overflow-wrap:anywhere}
+footer{text-align:center}
+@media(max-width:740px){.bar,.row{flex-wrap:wrap;padding:12px 0}.model{display:none}main{padding-top:10px}nav{order:3}a{padding:7px 10px}article{padding:16px}form{margin-top:12px}button{padding:11px}select{width:100%}label{width:100%}}
+</style>
+<header><div class="bar">
+<strong><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M4 14V9m5 10V4m5 13V7m5 7V9"/></svg></span>Lume</strong>
+<nav><a href="/">Compare</a><a href="/backend">Backend</a><a href="/ai">AI Engineer</a></nav>
+<small class="model">Qwen3 1.7B · Local</small>
+</div></header>
+<main>
+<div class="row"><div><h1>One question, two paths</h1><p id="intro">Compare answers, latency and decisions using the same store records.</p></div>
+<label>Customer<select id="customer"></select></label></div>
+<form><input required maxlength="500" aria-label="Question" placeholder="Ask about an order, return or discount…" autocomplete="off"><button>Send ↗</button></form>
+<div id="examples"></div>
+<div id="history" aria-live="polite"></div>
+<details class="cases"><summary>Explore 10 test scenarios</summary><p>Select a scenario to load the customer and question. Click Send to run it.</p></details>
+<footer><small>Fictional data · Independent questions · Server times exclude queueing and model loading</small></footer>
+</main>
+<script type="module">
+const $=s=>document.querySelector(s)
+const make=(parent,tag,text,cls)=>{
+ const e=document.createElement(tag)
+ if(cls)e.className=cls
+ if(text!=null)e.textContent=text
+ parent.append(e)
+ return e
+}
+const customer=$('select'), input=$('input'), history=$('#history'), path=location.pathname
+const modes=path==='/'?['backend','ai']:[path.slice(1)]
+document.querySelector('a[href="'+path+'"]').className='active'
+const config=await fetch('/config').then(r=>r.json())
+for(const [sid,name] of Object.entries(config.users))make(customer,'option',name+' · '+sid).value=sid
+customer.value=sessionStorage.sid in config.users?sessionStorage.sid:'SID-001'
+const info={
+ backend:['Backend','LLM routing → sequential lookups → generation','The model decides whether to query the store, then writes an answer using the records it receives.','M4 5h16M4 12h16M4 19h16 M8 2v6m8 1v6m-7 1v6'],
+ ai:['AI Engineer','Parallel lookups → rules → LLM selection','Code checks return eligibility. The model selects which facts to show the customer.','M3 12h4c5 0 5-7 9-7h5M7 12c5 0 5 7 9 7h5M18 2l3 3-3 3m0 8 3 3-3 3']
+}
+if(modes.length===1){$('h1').textContent='Support · '+info[modes[0]][0];$('#intro').textContent=info[modes[0]][1]}
+function card(parent,mode){
+ const [title,flow,hint,d]=info[mode]
+ const el=make(parent,'article',null,mode)
+ const h=make(el,'h2')
+ make(h,'span',null,'icon').innerHTML='<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+ h.append(title)
+ make(el,'p',flow,'flow')
+ const box=make(el,'div',null,'answer')
+ make(box,'b','How it works')
+ make(box,'p',hint)
+ const stats=make(el,'div',null,'metrics')
+ const latency=make(make(stats,'span','Latency'),'b','—')
+ const calls=make(make(stats,'span','LLM calls'),'b','—')
+ const trace=make(el,'details')
+ make(trace,'summary','Execution trace')
+ make(trace,'p','Send a question to see timing and data for each step.')
+ return {box,latency,calls,trace}
+}
+function reset(){
+ sessionStorage.sid=customer.value
+ history.replaceChildren()
+ input.value=''
+ const grid=make(history,'div',null,'grid')
+ modes.forEach(m=>card(grid,m))
+}
+customer.onchange=reset
+reset()
+;['Order status','Can I return it?','20% coupon','Delivery date','Discount and status'].forEach((label,i)=>{
+ make($('#examples'),'button',label).onclick=()=>{input.value=config.cases[[0,1,3,5,6][i]][1];input.focus()}
+})
+for(const [sid,q] of config.cases){
+ make($('.cases'),'button',config.users[sid]+' · '+q).onclick=()=>{
+  customer.value=sid;reset();input.value=q;$('.cases').open=false;input.focus();window.scrollTo(0,0)
+ }
+}
+$('form').onsubmit=async event=>{
+ event.preventDefault()
+ const question=input.value.trim(),sid=customer.value
+ if(!question||customer.disabled)return
+ document.querySelectorAll('input,button,select').forEach(e=>e.disabled=true)
+ if(!history.querySelector('section'))history.replaceChildren()
+ const group=document.createElement('section')
+ history.prepend(group)
+ const row=make(group,'div',null,'row')
+ make(row,'b',question)
+ make(row,'small',sid)
+ const grid=make(group,'div',null,'grid')
+ const cards=modes.map(mode=>{const c=card(grid,mode);c.box.textContent='Queued…';return c})
+ input.value=''
+ for(const [i,mode] of modes.entries()){
+  const {box,latency,calls,trace}=cards[i]
+  box.textContent='Checking records…'
+  try{
+   const response=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid,mode,question})})
+   if(!response.ok)throw Error()
+   const result=await response.json()
+   box.textContent=result.answer
+   latency.textContent=result.ms+' ms'
+   calls.textContent=result.calls
+   trace.querySelector('p').remove()
+   for(const step of result.steps){
+    const detail=make(trace,'details')
+    make(detail,'summary',step.label+' · '+step.ms+' ms','step')
+    make(detail,'small','Started at +'+step.start+' ms')
+    make(detail,'pre',JSON.stringify(step.output,null,2))
+   }
+  }catch{box.textContent='Could not reach the local server. Please try again.'}
+ }
+ document.querySelectorAll('input,button,select').forEach(e=>e.disabled=false)
+ input.focus()
+}
+</script>
+</html>

@@ -1,0 +1,725 @@
+{
+  "model": "mlx-community/Qwen3-1.7B-4bit",
+  "results": [
+    {
+      "sid": "SID-001",
+      "question": "What is my order status?",
+      "backend": {
+        "answer": "Your order #1042 is in transit.",
+        "calls": 2,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.07,
+            "ms": 97.62,
+            "output": "YES"
+          },
+          {
+            "label": "Orders · SQLite",
+            "start": 97.69,
+            "ms": 0.34,
+            "output": [
+              {
+                "id": 1042,
+                "product": "Bluetooth headphones",
+                "status": "in transit",
+                "days_since_delivery": null
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 98.04,
+            "ms": 0.08,
+            "output": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Answer · LLM",
+            "start": 98.13,
+            "ms": 286.04,
+            "output": "Your order #1042 is in transit."
+          }
+        ],
+        "ms": 384.18
+      },
+      "ai": {
+        "answer": "Order #1042 (Bluetooth headphones) — in transit.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.15,
+            "ms": 0.34,
+            "output": [
+              {
+                "id": 1042,
+                "product": "Bluetooth headphones",
+                "status": "in transit",
+                "days_since_delivery": null
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.24,
+            "ms": 0.13,
+            "output": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Store rules",
+            "start": 0.5,
+            "ms": 0.01,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file.",
+              "status": "Order #1042 (Bluetooth headphones) — in transit.",
+              "return": "Order #1042 hasn't been delivered yet. The 30-day return window starts on delivery."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.57,
+            "ms": 260.77,
+            "output": "1"
+          }
+        ],
+        "ms": 261.36
+      }
+    },
+    {
+      "sid": "SID-002",
+      "question": "Can I still return my order?",
+      "ai": {
+        "answer": "Order #1043 was delivered 12 days ago and is within the 30-day return window.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.09,
+            "ms": 0.29,
+            "output": [
+              {
+                "id": 1043,
+                "product": "Backpack",
+                "status": "delivered",
+                "days_since_delivery": 12
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.15,
+            "ms": 0.08,
+            "output": null
+          },
+          {
+            "label": "Store rules",
+            "start": 0.4,
+            "ms": 0.01,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "I couldn't find a discount or coupon on file for you.",
+              "status": "Order #1043 (Backpack) — delivered 12 days ago.",
+              "return": "Order #1043 was delivered 12 days ago and is within the 30-day return window."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.45,
+            "ms": 259.1,
+            "output": "3"
+          }
+        ],
+        "ms": 259.56
+      },
+      "backend": {
+        "answer": "Yes, you can return your order within 30 days of delivery.",
+        "calls": 2,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.01,
+            "ms": 96.97,
+            "output": "YES"
+          },
+          {
+            "label": "Orders · SQLite",
+            "start": 96.98,
+            "ms": 0.24,
+            "output": [
+              {
+                "id": 1043,
+                "product": "Backpack",
+                "status": "delivered",
+                "days_since_delivery": 12
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 97.22,
+            "ms": 0.06,
+            "output": null
+          },
+          {
+            "label": "Answer · LLM",
+            "start": 97.3,
+            "ms": 339.36,
+            "output": "Yes, you can return your order within 30 days of delivery."
+          }
+        ],
+        "ms": 436.67
+      }
+    },
+    {
+      "sid": "SID-003",
+      "question": "Can I still return my order?",
+      "backend": {
+        "answer": "Yes, you can return your order within 30 days of delivery.",
+        "calls": 2,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.01,
+            "ms": 110.7,
+            "output": "YES"
+          },
+          {
+            "label": "Orders · SQLite",
+            "start": 110.72,
+            "ms": 0.43,
+            "output": [
+              {
+                "id": 1044,
+                "product": "Keyboard",
+                "status": "delivered",
+                "days_since_delivery": 36
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 111.15,
+            "ms": 0.08,
+            "output": "For order #1044, support confirmed a discount of 5% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Answer · LLM",
+            "start": 111.24,
+            "ms": 345.23,
+            "output": "Yes, you can return your order within 30 days of delivery."
+          }
+        ],
+        "ms": 456.49
+      },
+      "ai": {
+        "answer": "Order #1044 was delivered 36 days ago and is outside the 30-day return window.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.21,
+            "ms": 0.6,
+            "output": [
+              {
+                "id": 1044,
+                "product": "Keyboard",
+                "status": "delivered",
+                "days_since_delivery": 36
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.35,
+            "ms": 0.35,
+            "output": "For order #1044, support confirmed a discount of 5% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Store rules",
+            "start": 0.84,
+            "ms": 0.01,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "For order #1044, support confirmed a discount of 5% on your next purchase. No code is on file.",
+              "status": "Order #1044 (Keyboard) — delivered 36 days ago.",
+              "return": "Order #1044 was delivered 36 days ago and is outside the 30-day return window."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.92,
+            "ms": 264.42,
+            "output": "3"
+          }
+        ],
+        "ms": 265.35
+      }
+    },
+    {
+      "sid": "SID-004",
+      "question": "I was promised 20% off. What is my coupon code?",
+      "ai": {
+        "answer": "I couldn't find a discount or coupon on file for you.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.11,
+            "ms": 0.32,
+            "output": [
+              {
+                "id": 1045,
+                "product": "Monitor",
+                "status": "processing",
+                "days_since_delivery": null
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.18,
+            "ms": 0.1,
+            "output": null
+          },
+          {
+            "label": "Store rules",
+            "start": 0.45,
+            "ms": 0.01,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "I couldn't find a discount or coupon on file for you.",
+              "status": "Order #1045 (Monitor) — processing.",
+              "return": "Order #1045 hasn't been delivered yet. The 30-day return window starts on delivery."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.5,
+            "ms": 260.91,
+            "output": "2"
+          }
+        ],
+        "ms": 261.43
+      },
+      "backend": {
+        "answer": "There is no record of a coupon code being provided.",
+        "calls": 2,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.01,
+            "ms": 120.91,
+            "output": "YES"
+          },
+          {
+            "label": "Orders · SQLite",
+            "start": 120.92,
+            "ms": 0.26,
+            "output": [
+              {
+                "id": 1045,
+                "product": "Monitor",
+                "status": "processing",
+                "days_since_delivery": null
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 121.18,
+            "ms": 0.06,
+            "output": null
+          },
+          {
+            "label": "Answer · LLM",
+            "start": 121.27,
+            "ms": 260.78,
+            "output": "There is no record of a coupon code being provided."
+          }
+        ],
+        "ms": 382.05
+      }
+    },
+    {
+      "sid": "SID-005",
+      "question": "Where is my order?",
+      "backend": {
+        "answer": "There is no record of your order.",
+        "calls": 2,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.01,
+            "ms": 100.3,
+            "output": "YES"
+          },
+          {
+            "label": "Orders · SQLite",
+            "start": 100.32,
+            "ms": 0.51,
+            "output": []
+          },
+          {
+            "label": "Support · JSON",
+            "start": 100.83,
+            "ms": 0.15,
+            "output": null
+          },
+          {
+            "label": "Answer · LLM",
+            "start": 101.0,
+            "ms": 212.2,
+            "output": "There is no record of your order."
+          }
+        ],
+        "ms": 313.21
+      },
+      "ai": {
+        "answer": "I couldn't find any orders for this customer.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.23,
+            "ms": 0.52,
+            "output": []
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.37,
+            "ms": 0.15,
+            "output": null
+          },
+          {
+            "label": "Store rules",
+            "start": 0.77,
+            "ms": 0.0,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "I couldn't find a discount or coupon on file for you.",
+              "status": "I couldn't find any orders for this customer.",
+              "return": "I couldn't find any orders for this customer."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.83,
+            "ms": 239.03,
+            "output": "1"
+          }
+        ],
+        "ms": 239.89
+      }
+    },
+    {
+      "sid": "SID-001",
+      "question": "What is the exact delivery date for my order?",
+      "ai": {
+        "answer": "I don't have enough information to answer. Could you rephrase?",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.13,
+            "ms": 0.34,
+            "output": [
+              {
+                "id": 1042,
+                "product": "Bluetooth headphones",
+                "status": "in transit",
+                "days_since_delivery": null
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.22,
+            "ms": 0.17,
+            "output": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Store rules",
+            "start": 0.51,
+            "ms": 0.01,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file.",
+              "status": "Order #1042 (Bluetooth headphones) — in transit.",
+              "return": "Order #1042 hasn't been delivered yet. The 30-day return window starts on delivery."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.6,
+            "ms": 279.23,
+            "output": "0"
+          }
+        ],
+        "ms": 279.85
+      },
+      "backend": {
+        "answer": "There is no record of the exact delivery date for your order.",
+        "calls": 2,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.02,
+            "ms": 109.96,
+            "output": "YES"
+          },
+          {
+            "label": "Orders · SQLite",
+            "start": 109.99,
+            "ms": 0.33,
+            "output": [
+              {
+                "id": 1042,
+                "product": "Bluetooth headphones",
+                "status": "in transit",
+                "days_since_delivery": null
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 110.32,
+            "ms": 0.09,
+            "output": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Answer · LLM",
+            "start": 110.42,
+            "ms": 320.06,
+            "output": "There is no record of the exact delivery date for your order."
+          }
+        ],
+        "ms": 430.49
+      }
+    },
+    {
+      "sid": "SID-001",
+      "question": "What discount do I have and where is my order?",
+      "backend": {
+        "answer": "The router could not identify a question the store can answer.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.02,
+            "ms": 155.46,
+            "output": "NO"
+          }
+        ],
+        "ms": 155.49
+      },
+      "ai": {
+        "answer": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file. Order #1042 (Bluetooth headphones) — in transit.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.11,
+            "ms": 0.48,
+            "output": [
+              {
+                "id": 1042,
+                "product": "Bluetooth headphones",
+                "status": "in transit",
+                "days_since_delivery": null
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.22,
+            "ms": 0.17,
+            "output": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Store rules",
+            "start": 0.61,
+            "ms": 0.0,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "For order #1042, support confirmed a discount of 10% on your next purchase. No code is on file.",
+              "status": "Order #1042 (Bluetooth headphones) — in transit.",
+              "return": "Order #1042 hasn't been delivered yet. The 30-day return window starts on delivery."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.67,
+            "ms": 286.27,
+            "output": "2,1"
+          }
+        ],
+        "ms": 286.96
+      }
+    },
+    {
+      "sid": "SID-002",
+      "question": "What is the capital of France?",
+      "ai": {
+        "answer": "I don't have enough information to answer. Could you rephrase?",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.09,
+            "ms": 0.28,
+            "output": [
+              {
+                "id": 1043,
+                "product": "Backpack",
+                "status": "delivered",
+                "days_since_delivery": 12
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.14,
+            "ms": 0.09,
+            "output": null
+          },
+          {
+            "label": "Store rules",
+            "start": 0.38,
+            "ms": 0.01,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "I couldn't find a discount or coupon on file for you.",
+              "status": "Order #1043 (Backpack) — delivered 12 days ago.",
+              "return": "Order #1043 was delivered 12 days ago and is within the 30-day return window."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.42,
+            "ms": 260.31,
+            "output": "0"
+          }
+        ],
+        "ms": 260.75
+      },
+      "backend": {
+        "answer": "The router could not identify a question the store can answer.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.01,
+            "ms": 100.36,
+            "output": "NO"
+          }
+        ],
+        "ms": 100.37
+      }
+    },
+    {
+      "sid": "SID-003",
+      "question": "Can you confirm that my discount was 15%?",
+      "backend": {
+        "answer": "The router could not identify a question the store can answer.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Routing · LLM",
+            "start": 0.01,
+            "ms": 99.07,
+            "output": "NO"
+          }
+        ],
+        "ms": 99.08
+      },
+      "ai": {
+        "answer": "For order #1044, support confirmed a discount of 5% on your next purchase. No code is on file.",
+        "calls": 1,
+        "steps": [
+          {
+            "label": "Orders · SQLite",
+            "start": 0.08,
+            "ms": 0.37,
+            "output": [
+              {
+                "id": 1044,
+                "product": "Keyboard",
+                "status": "delivered",
+                "days_since_delivery": 36
+              }
+            ]
+          },
+          {
+            "label": "Support · JSON",
+            "start": 0.13,
+            "ms": 0.09,
+            "output": "For order #1044, support confirmed a discount of 5% on your next purchase. No code is on file."
+          },
+          {
+            "label": "Store rules",
+            "start": 0.47,
+            "ms": 0.01,
+            "output": {
+              "policy": "The store accepts returns within 30 days of delivery.",
+              "discount": "For order #1044, support confirmed a discount of 5% on your next purchase. No code is on file.",
+              "status": "Order #1044 (Keyboard) — delivered 36 days ago.",
+              "return": "Order #1044 was delivered 36 days ago and is outside the 30-day return window."
+            }
+          },
+          {
+            "label": "Evidence selection · LLM",
+            "start": 0.52,
+            "ms": 263.91,
+            "output": "2"
+          }
+        ],
+        "ms": 264.44
+      }
+    },
+    {
+      "sid": "SID-002",
+      "question": "What is the status of order #1042?",
+      "ai": {
+        "answer": "That order number does not match any order for the selected customer.",
+        "calls": 0,
+        "steps": [
+          {
+            "label": "Order check · SQLite",
+            "start": 0.01,
+            "ms": 0.39,
+            "output": [
+              {
+                "id": 1043,
+                "product": "Backpack",
+                "status": "delivered",
+                "days_since_delivery": 12
+              }
+            ]
+          }
+        ],
+        "ms": 0.41
+      },
+      "backend": {
+        "answer": "That order number does not match any order for the selected customer.",
+        "calls": 0,
+        "steps": [
+          {
+            "label": "Order check · SQLite",
+            "start": 0.0,
+            "ms": 0.27,
+            "output": [
+              {
+                "id": 1043,
+                "product": "Backpack",
+                "status": "delivered",
+                "days_since_delivery": 12
+              }
+            ]
+          }
+        ],
+        "ms": 0.28
+      }
+    }
+  ]
+}
